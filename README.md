@@ -73,6 +73,14 @@ npx @deepseek-ai/dsh plugin --profile web add dsh-blender
 
 The self-check reads; it never installs or edits anything itself. This matters for `link:` dev profiles, where pnpm does not install the linked package's own dependencies — the check reports the gap instead of assuming it away.
 
+**DSH 0.3.0 note:** `dsh-blender@0.2.4` (the latest release) still declares a `@deepseek-ai/dsh-tools` peer range from before DSH 0.3.0, so DSH refuses its bundle on 0.3.0-rc.4 until the exact version is allowed — in the Plugins page, or with:
+
+```sh
+dsh plugin --profile <name> allow-version dsh-blender@0.2.4 --dsh-version 0.3.0-rc.4 --accept-risk
+```
+
+There is no newer `dsh-blender` release yet. After allowing it, the 13 Blender tools and 30 skills register again.
+
 **Credit:** `dsh-blender` is a community plugin by [CheshireJCat](https://github.com/cheshirejcat) — Blender modelling tools and skills for dsh.
 
 ## Prior art
@@ -107,9 +115,12 @@ python scripts/make-banner.py   # regenerate the README banners (Pillow)
 
 | Host | Status |
 | --- | --- |
+| dsh 0.3.0-rc.4 (web + desktop) | working; verified on the desktop app |
 | dsh 0.2.x (web + desktop) | working; restart after install/upgrade so the host half loads |
 
 `.blend` conversion requires a local Blender installation (tested against Blender 5.2 LTS). `.glb` / `.gltf` / `.obj` / `.svg` / video / audio previews work without Blender.
+
+DSH 0.3.0's native preview covers code/text, Markdown, images (incl. SVG), PDF, Office and Excel. This plugin adds the 3D viewport (`.blend`/`.glb`/`.gltf`/`.obj`), the interactive SVG viewer, and streamed video/audio.
 
 ## License
 

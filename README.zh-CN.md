@@ -73,6 +73,14 @@ npx @deepseek-ai/dsh plugin --profile web add dsh-blender
 
 自检只读，从不自行安装或修改任何内容。这对 `link:` 开发型 profile 尤为重要——pnpm 不会为被链接的包安装其自身依赖，自检会如实报告缺口而不是默认其存在。
 
+**DSH 0.3.0 说明：** `dsh-blender@0.2.4`（当前最新版）声明的 `@deepseek-ai/dsh-tools` peer 范围早于 DSH 0.3.0，因此在 0.3.0-rc.4 上 DSH 默认拒绝它的 bundle——需要在 Plugins 页面允许该确切版本，或执行：
+
+```sh
+dsh plugin --profile <name> allow-version dsh-blender@0.2.4 --dsh-version 0.3.0-rc.4 --accept-risk
+```
+
+`dsh-blender` 尚无更新版本。允许后，13 个 Blender 工具与 30 个技能会重新注册。
+
 **致谢：** `dsh-blender` 是 [CheshireJCat](https://github.com/cheshirejcat) 的社区插件——面向 dsh 的 Blender 建模工具与技能集。
 
 ## 已有同类插件
@@ -107,9 +115,12 @@ python scripts/make-banner.py   # 重新生成 README 横幅（Pillow）
 
 | 宿主 | 状态 |
 | --- | --- |
+| dsh 0.3.0-rc.4（web + 桌面版） | 可用；已在桌面应用验证 |
 | dsh 0.2.x（web + 桌面版） | 可用；安装/升级后需重启以加载宿主半区 |
 
 `.blend` 转换需要本机安装 Blender（已针对 Blender 5.2 LTS 测试）。`.glb` / `.gltf` / `.obj` / `.svg` / 视频 / 音频预览无需 Blender。
+
+DSH 0.3.0 的原生预览涵盖代码/文本、Markdown、图片（含 SVG）、PDF、Office 与 Excel。本插件额外提供 3D 视口（`.blend`/`.glb`/`.gltf`/`.obj`）、可交互 SVG 查看器，以及流式视频/音频。
 
 ## 许可证
 

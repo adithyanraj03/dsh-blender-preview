@@ -8,6 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Release notes live on [GitHub Releases](https://github.com/adithyanraj03/dsh-blender-preview/releases);
 npm versions: [dsh-blender-preview](https://www.npmjs.com/package/dsh-blender-preview).
 
+## [0.4.0] — 2026-12-22
+
+### Fixed
+
+- Browser half: the bundle registered itself with the cordis row id (`blender-preview`) instead of the package name (`dsh-blender-preview`). DSH's client-modules keys boot rows by package name, so the client never activated and none of the preview types appeared. The loader id is now the package name again; all four preview types register (`blender-preview/model`, `/svg`, `/video`, `/audio`) and the wiring harness asserts the rule.
+
+### Added
+
+- `engines.dsh: ">=0.2.0-rc.2 <0.4.0-0"` — declares the DSH versions this plugin supports (verified on DSH 0.3.0-rc.4 desktop).
+- README (EN + zh) compatibility notes for DSH 0.3.0: `dsh-blender@0.2.4` declares a `@deepseek-ai/dsh-tools` peer range that predates 0.3.0, so DSH refuses the bundle until the exact version is allowed in the Plugins page (or with `dsh plugin --profile <name> allow-version dsh-blender@0.2.4 --dsh-version 0.3.0-rc.4 --accept-risk`). No newer dsh-blender release exists yet.
+
 ## [0.3.0] — 2026-11-17
 
 ### Added

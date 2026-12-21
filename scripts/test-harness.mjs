@@ -27,14 +27,15 @@ assert.equal(rowName, pkg.name, 'cordis.patch.yml row name must equal package.js
 const rowId = /-\s*id:\s*([^\s'"]+)/.exec(patch)?.[1]
 assert.ok(rowId, 'cordis.patch.yml insert row must carry an id')
 
-// 3. The client loader id (build.mjs wrapper) must equal the cordis row id.
+// 3. The client loader id (build.mjs wrapper) must equal the PACKAGE name:
+//    client-modules keys its boot rows by package name (graphRow(packageName, ...)).
 const build = readFileSync(join(root, 'build.mjs'), 'utf8')
-const loaderId = /id:\s*["']([^"']+)["']/.exec(build)?.[1]
-assert.equal(loaderId, rowId, 'build.mjs loader id must equal the cordis row id')
+const loaderId = /window\.__ModuleLoader__\.load\(\{\s*\n\s*id:\s*["']([^"']+)["']/.exec(build)?.[1]
+assert.equal(loaderId, pkg.name, 'build.mjs loader id must equal the package name')
 const builtClient = join(root, 'lib/client.js')
 if (existsSync(builtClient)) {
-  const builtId = /id:\s*["']([^"']+)["']/.exec(readFileSync(builtClient, 'utf8'))?.[1]
-  assert.equal(builtId, rowId, 'lib/client.js loader id must equal the cordis row id')
+  const builtId = /window\.__ModuleLoader__\.load\(\{\s*\n\s*id:\s*["']([^"']+)["']/.exec(readFileSync(builtClient, 'utf8'))?.[1]
+  assert.equal(builtId, pkg.name, 'lib/client.js loader id must equal the package name')
 }
 
 // 3b. Host and client HTTP base must agree with the row id.
